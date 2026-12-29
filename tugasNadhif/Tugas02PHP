@@ -1,0 +1,41 @@
+<?php
+// 1. Deklarasi variabel
+$namaProduk   = "Es Kopi Susu Gula Aren";
+$hargaSatuan  = 18000;
+$jumlahBeli   = 3;
+$diskonPersen = 0.1;
+$tersedia     = true;
+$varianRasa   = ["Original", "Hazelnut", "Caramel", "Matcha"];
+
+// 2. Perhitungan transaksi
+$subtotal   = $hargaSatuan * $jumlahBeli;
+$potongan   = $subtotal * $diskonPersen;
+$totalBayar = $subtotal - $potongan;
+
+// 3. Tampilkan Ringkasan Transaksi dengan <br>
+echo "RINGKASAN TRANSAKSI<br>";
+echo "Produk : " . $namaProduk . "<br>";
+echo "Status Stok : " . ($tersedia ? "Tersedia" : "Habis") . "<br>";
+echo "Varian Rasa : " . implode(", ", $varianRasa) . "<br>";
+echo "Harga Satuan : Rp " . number_format($hargaSatuan, 0, ",", ".") . "<br>";
+echo "Jumlah Beli : " . $jumlahBeli . "<br>";
+echo "Subtotal : Rp " . number_format($subtotal, 0, ",", ".") . "<br>";
+echo "Diskon (" . ($diskonPersen * 100) . "%) : Rp " . number_format($potongan, 0, ",", ".") . "<br>";
+echo "Total Bayar : Rp " . number_format($totalBayar, 0, ",", ".") . "<br>";
+
+// Bukti inspeksi tipe data
+echo "<br>INSPEKSI TIPE DATA<br>";
+
+var_dump(
+    $namaProduk,
+    $hargaSatuan,
+    $jumlahBeli,
+    $diskonPersen,
+    $tersedia,
+    $varianRasa,
+    $subtotal,
+    $potongan,
+    $totalBayar
+);
+
+ ?>
